@@ -223,6 +223,199 @@ body {
   overflow: hidden;
 }
 
+/* Shareable contact card */
+.card-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 1.05rem;
+  padding: 1.1rem 1.25rem 0.55rem;
+  background: #16060f;
+  color: #fff4ea;
+}
+
+.lava-lamp {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.card-sheet,
+.card-now,
+.card-quote {
+  position: relative;
+  z-index: 1;
+}
+
+.card-sheet {
+  width: min(100%, 20.5rem);
+  background: var(--polaroid);
+  border-radius: 18px;
+  padding: 1rem 1rem 1.05rem;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.22),
+    0 22px 48px rgba(20, 0, 8, 0.42);
+  text-align: center;
+}
+
+.card-photo {
+  width: 10.75rem;
+  height: 10.75rem;
+  margin: 0.15rem auto 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  display: block;
+}
+
+.card-name {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+}
+
+.card-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(44, 42, 37, 0.14);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.card-link:hover {
+  background: var(--paper-2);
+  border-color: rgba(43, 80, 200, 0.35);
+  color: var(--pen);
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+}
+
+.card-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.card-group-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin: 0.7rem 0 0;
+}
+
+.card-now {
+  width: min(100%, 20.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: center;
+}
+
+.card-now-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+a.card-now-item:hover .card-now-title {
+  color: #ffe1b0;
+}
+
+.card-now-item:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 4px;
+}
+
+.card-now-title {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #fff8f2;
+  text-shadow: 0 1px 10px rgba(20, 2, 8, 0.65);
+}
+
+.card-now-meta {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.82rem;
+  color: rgba(255, 226, 206, 0.82);
+  text-shadow: 0 1px 8px rgba(20, 2, 8, 0.55);
+}
+
+.card-quote {
+  width: min(100%, 24rem);
+  text-align: center;
+}
+
+.card-quote-label,
+.card-now .card-quote-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 214, 186, 0.78);
+  text-shadow: 0 1px 8px rgba(20, 2, 8, 0.55);
+  margin: 0 0 0.45rem;
+}
+
+.card-quote-text {
+  font-family: var(--font-hand), Caveat, cursive;
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff1e4;
+  text-shadow: 0 1px 10px rgba(20, 2, 8, 0.6);
+  margin: 0;
+}
+
+.card-quote-by {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 226, 206, 0.8);
+  text-shadow: 0 1px 8px rgba(20, 2, 8, 0.55);
+}
+
+.card-quote-spacer {
+  min-height: 3.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .polaroid-card,
   .polaroid-thumb-img {
