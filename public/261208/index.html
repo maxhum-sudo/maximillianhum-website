@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Founder Night Meet — Who Should You Meet Tonight?</title>
   <meta name="description" content="Enter your name and email to get your top 3 curated introductions for Calgary Founder Night Meet." />
   <style>
@@ -226,6 +227,38 @@
       border-color: var(--accent-blue);
       background: #ffffff;
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-soft);
+      background: #fdfcf8;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .checkbox-row:hover {
+      border-color: var(--border);
+      background: #ffffff;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 2px 0 0;
+      accent-color: var(--accent-blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-text {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.42;
     }
 
     .form-error {
@@ -693,6 +726,13 @@
             />
           </div>
 
+          <label class="checkbox-row" for="marketingConsentInput">
+            <input id="marketingConsentInput" name="marketingConsent" type="checkbox" />
+            <span class="checkbox-text">
+              Send me future Founder Night invites, product updates, and marketing emails from Maximillian Hum (optional — unsubscribe anytime).
+            </span>
+          </label>
+
           <div id="formError" class="form-error hidden" role="alert"></div>
 
           <button class="primary-btn" type="submit">Find my top 3</button>
@@ -702,8 +742,7 @@
           By using this service, you accept our
           <a href="/terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
           and
-          <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>,
-          including receiving event &amp; marketing emails from Maximillian Hum.
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
           <a href="/unsubscribe" target="_blank" rel="noopener noreferrer">Unsubscribe anytime</a>.
         </p>
       </section>
@@ -1634,13 +1673,13 @@
       return map[key];
     }
 
-    function recordCheckin(rawName, email, matchedId) {
+    function recordCheckin(rawName, email, matchedId, marketingConsent) {
       const entry = {
         name: rawName,
         email,
         matchedId: matchedId || "walkin",
         termsAccepted: true,
-        marketingConsent: true,
+        marketingConsent: Boolean(marketingConsent),
         sourcePage: window.location.pathname || "/261208",
         timestamp: new Date().toISOString()
       };
@@ -1818,6 +1857,7 @@
     const checkinForm = document.getElementById("checkinForm");
     const nameInput = document.getElementById("nameInput");
     const emailInput = document.getElementById("emailInput");
+    const marketingConsentInput = document.getElementById("marketingConsentInput");
     const formError = document.getElementById("formError");
     const resetBtn = document.getElementById("resetBtn");
 
@@ -1923,6 +1963,7 @@
       formError.classList.add("hidden");
       nameInput.value = "";
       emailInput.value = "";
+      marketingConsentInput.checked = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => nameInput.focus(), 60);
     }
@@ -2072,7 +2113,7 @@
 
       formError.classList.add("hidden");
       const matched = resolveAttendeeByName(rawName);
-      recordCheckin(rawName, rawEmail, matched ? matched.id : null);
+      recordCheckin(rawName, rawEmail, matched ? matched.id : null, marketingConsentInput.checked);
 
       if (matched && matched.type === "researched") {
         showResearchedAttendee(matched);
