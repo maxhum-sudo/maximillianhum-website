@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Founder Night Meet — Who Should You Meet Tonight?</title>
+  <meta name="description" content="Type your name to get your top 3 curated introductions for Calgary Founder Night Meet, backed by research, shared context, and conversation starters." />
+  <style>
+    :root {
+      --bg-base: #110f0d;
+      --bg-elevated: #1a1613;
+      --bg-card: rgba(255, 248, 240, 0.045);
+      --bg-card-hover: rgba(255, 248, 240, 0.075);
+      --border-subtle: rgba(255, 236, 214, 0.11);
+      --border-strong: rgba(245, 166, 91, 0.36);
+      --text-primary: #f7f3ee;
+      --text-secondary: #c2b7ab;
+      --text-muted: #8c8175;
+      --accent: #f5a65b;
+      --accent-soft: rgba(245, 166, 91, 0.13);
+      --accent-glow: rgba(245, 166, 91, 0.24);
+      --emerald: #4ade80;
+      --emerald-soft: rgba(74, 222, 128, 0.14);
+      --emerald-border: rgba(74, 222, 128, 0.38);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 85% 55% at 80% -10%, rgba(180, 108, 42, 0.32), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 10% 15%, rgba(128, 56, 36, 0.24), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 105%, rgba(102, 72, 42, 0.18), transparent 65%);
+      background-attachment: fixed;
+    }
+
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 248, 240, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 248, 240, 0.04);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 248, 240, 0.09);
+      border-color: rgba(255, 236, 214, 0.24);
+    }
+
+    .ghost-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Landing / Search Hero */
+    .hero {
+      padding-top: 26px;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 7.5vw, 42px);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.09;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0 0 26px;
+      max-width: 480px;
+    }
+
+    /* Search Input & Dropdown */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      width: 19px;
+      height: 19px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 46px 16px 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 236, 214, 0.18);
+      background: rgba(26, 22, 19, 0.88);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 166, 91, 0.18), 0 14px 36px rgba(0, 0, 0, 0.36);
+      background: #1f1a16;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 248, 240, 0.08);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      max-height: 340px;
+      overflow-y: auto;
+      background: #1e1915;
+      border: 1px solid rgba(255, 236, 214, 0.16);
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+      z-index: 40;
+      padding: 6px;
+      display: none;
+    }
+
+    .dropdown.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: rgba(245, 166, 91, 0.13);
+    }
+
+    .dropdown-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dropdown-item-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-item-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 248, 240, 0.07);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .dropdown-badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Avatar circles (Luma-inspired soft orbs) */
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #15110d;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .avatar.lg {
+      width: 46px;
+      height: 46px;
+      font-size: 15px;
+    }
+
+    /* Quick Try Chips */
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .quick-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .quick-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 248, 240, 0.04);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    /* Feature Info Strip on Landing */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .how-card {
+      padding: 14px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .how-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .how-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+
+    .how-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Profile Card (User's own researched facts) */
+    .results-view {
+      animation: fadeUp 0.25s ease-out;
+    }
+
+    .self-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(245, 166, 91, 0.11), rgba(255, 248, 240, 0.035));
+      border: 1px solid rgba(245, 166, 91, 0.24);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .self-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+
+    .self-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .self-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .self-name {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .self-headline {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 3px 0 0;
+    }
+
+    .facts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .facts-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .facts-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .self-footer {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255, 236, 214, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .confidence-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .met-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 240, 0.05);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .met-counter.complete {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    /* Match Cards */
+    .matches-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .match-card {
+      padding: 19px 18px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .match-card.is-met {
+      border-color: var(--emerald-border);
+      background: linear-gradient(160deg, rgba(74, 222, 128, 0.07), rgba(255, 248, 240, 0.03));
+    }
+
+    .match-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .match-head-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 166, 91, 0.26);
+    }
+
+    .match-card.is-met .rank-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .match-name {
+      font-size: 19px;
+      font-weight: 730;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .match-headline {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 3px 0 0;
+    }
+
+    .match-block {
+      margin-bottom: 13px;
+    }
+
+    .block-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 5px;
+    }
+
+    .common-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .topic-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 166, 91, 0.09);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .topic-box .block-label {
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .topic-quote {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.48;
+    }
+
+    .match-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 236, 214, 0.08);
+    }
+
+    .met-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 248, 240, 0.05);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .met-btn:hover {
+      background: rgba(255, 248, 240, 0.1);
+      border-color: rgba(255, 236, 214, 0.25);
+    }
+
+    .met-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .peek-btn {
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+
+    .peek-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* Interest Picker View (First-name-only / Walk-in / Fallback) */
+    .interest-card {
+      padding: 22px 19px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .interest-title {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+
+    .interest-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 0 18px;
+    }
+
+    .interest-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .interest-chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 248, 240, 0.045);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .interest-chip:hover {
+      border-color: rgba(245, 166, 91, 0.35);
+      color: var(--text-primary);
+    }
+
+    .interest-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 166, 91, 0.2);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #17120d;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.93;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Room Directory Drawer / Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 5, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 580px;
+      max-height: 82vh;
+      background: #1a1613;
+      border: 1px solid rgba(255, 236, 214, 0.16);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    .drawer-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .drawer-filter-wrap {
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(255, 236, 214, 0.06);
+    }
+
+    .drawer-filter {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 248, 240, 0.04);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .drawer-filter:focus {
+      border-color: var(--accent);
+    }
+
+    .drawer-list {
+      overflow-y: auto;
+      padding: 8px 10px 24px;
+    }
+
+    .footer-note {
+      margin-top: auto;
+      padding-top: 34px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 520px) {
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-shell {
+        padding: 16px 14px 64px;
+      }
+      .brand-pill {
+        font-size: 10.5px;
+        padding: 5px 9px;
+      }
+      .ghost-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-pill" id="homeLogo" role="button" tabindex="0" aria-label="Return to search">
+        <span class="brand-dot"></span>
+        <span>Founder Night • Calgary</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="ghost-btn hidden" id="switchBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Switch</span>
+        </button>
+        <button class="ghost-btn" id="roomBtn" type="button">
+          <span>Room (32)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LANDING / SEARCH VIEW -->
+    <main id="landingView" class="hero">
+      <p class="hero-eyebrow">Live Room Connector</p>
+      <h1 class="hero-title">Who should you meet tonight?</h1>
+      <p class="hero-subtitle">
+        Type your name to get your top 3 curated introductions in the room—with 3 researched facts, what you have in common, and an opening topic.
+      </p>
+
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="nameInput"
+            class="search-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Type your name (e.g. Max Hum, Phil Roselli...)"
+            aria-label="Type your name"
+            aria-expanded="false"
+            aria-controls="dropdownList"
+          />
+          <button id="clearInputBtn" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="dropdownList" class="dropdown" role="listbox"></div>
+      </div>
+
+      <div class="quick-row">
+        <span class="quick-label">Try a guest:</span>
+        <button class="quick-chip" type="button" data-quick="max-hum">Max Hum</button>
+        <button class="quick-chip" type="button" data-quick="phil-roselli">Phil Roselli</button>
+        <button class="quick-chip" type="button" data-quick="rowan-feland">Rowan Feland</button>
+        <button class="quick-chip" type="button" data-quick="eric-gonzalez">Eric Gonzalez</button>
+        <button class="quick-chip" type="button" data-quick="aurrin-ventures">Aurrin Ventures</button>
+      </div>
+
+      <section class="how-grid" aria-label="How it works">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <h2 class="how-title">Pre-researched room</h2>
+          <p class="how-desc">Real public context on founders, builders, investors, and creatives attending tonight.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <h2 class="how-title">Top 3 curated intros</h2>
+          <p class="how-desc">Matched on domain overlap, complementary skills, and local Calgary momentum.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <h2 class="how-title">Walk-ins welcome</h2>
+          <p class="how-desc">First-name-only or not on the list? Tap 1–2 interests for instant matches.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- INTEREST PICKER VIEW (First-name-only, Unverified, Walk-in, or "Not you?" fallback) -->
+    <section id="interestView" class="results-view hidden" aria-live="polite">
+      <div class="interest-card">
+        <div class="self-kicker" id="interestKicker">Quick Personalization</div>
+        <h2 class="interest-title" id="interestTitle">Welcome!</h2>
+        <p class="interest-sub" id="interestSubtitle">
+          Pick 1 or 2 topics you're most excited about tonight and we'll match you with the top 3 people in the room.
+        </p>
+        <div class="interest-grid" id="interestChips"></div>
+        <button class="primary-btn" id="generateInterestMatchesBtn" type="button" disabled>
+          Show my top 3 matches
+        </button>
+      </div>
+      <div id="interestResultsContainer" class="hidden"></div>
+    </section>
+
+    <!-- RESEARCHED ATTENDEE RESULTS VIEW -->
+    <section id="resultsView" class="results-view hidden" aria-live="polite"></section>
+
+    <footer class="footer-note">
+      Founder Night Meet • Curated Room Connector Demo
+    </footer>
+  </div>
+
+  <!-- ROOM DIRECTORY DRAWER -->
+  <div id="roomDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawerTitle">In the Room (32 Guests)</h2>
+        <button class="ghost-btn" id="closeDrawerBtn" type="button">Close</button>
+      </div>
+      <div class="drawer-filter-wrap">
+        <input id="drawerFilter" class="drawer-filter" type="text" placeholder="Filter by name, company, or topic..." aria-label="Filter attendees" />
+      </div>
+      <div id="drawerList" class="drawer-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const INTEREST_TOPICS = [
+      { id: "ai-ml", label: "AI Agents & ML" },
+      { id: "founder-operator", label: "Founders & Early-Stage" },
+      { id: "software-eng", label: "Software & Dev Tools" },
+      { id: "product-gtm", label: "Product, Growth & Sales" },
+      { id: "investing-vc", label: "Funding & Microgrants" },
+      { id: "creative-media", label: "Design, Film & Creative" },
+      { id: "energy-climate", label: "Energy, Infra & Deep Tech" },
+      { id: "student-emerging", label: "Student & Hackathon Builders" }
+    ];
+
+    const AVATAR_GRADIENTS = [
+      "linear-gradient(135deg, #f8b195, #f67280)",
+      "linear-gradient(135deg, #f9d423, #ff8c42)",
+      "linear-gradient(135deg, #a8e6cf, #56ab91)",
+      "linear-gradient(135deg, #c792ea, #82aaff)",
+      "linear-gradient(135deg, #ffd3b6, #ffaaa5)",
+      "linear-gradient(135deg, #89f7fe, #66a6ff)",
+      "linear-gradient(135deg, #fbc2eb, #a6c1ee)",
+      "linear-gradient(135deg, #f6d365, #fda085)"
+    ];
+
+    const ATTENDEES = [
+      {
+        id: "max-hum",
+        name: "Max Hum",
+        headline: "Founder @ Boolean Moat Technologies | ex-Absorb AI PM",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "ai-ml", "product-gtm", "fintech"],
+        facts: [
+          "Founded Boolean Moat Technologies in Sep 2026 to build mobile applications studying behavioral decision-making.",
+          "Previously Product Manager at Calgary's Absorb Software, where he helped launch its first generative AI product, Create AI.",
+          "Haskayne Finance grad (UCalgary) who attended Oxford's competitive OxML program in Health & Finance ML and co-founded Listen and Learn Chinese."
+        ],
+        matches: [
+          {
+            id: "phil-roselli",
+            commonGround: "Both are Calgary product leaders building behavioral-science AI startups—Boolean Moat on human decision-making and Bloomio on high-intent shopper behavior.",
+            topic: "How are you translating messy real-world behavioral signals into clean, repeatable product loops at Bloomio vs. mobile decision apps?"
+          },
+          {
+            id: "azmain-abrer",
+            commonGround: "Both moved from AI product roles into founding Calgary AI ventures, and Azmain has already been through a startup acquisition (Popular).",
+            topic: "What lessons from your Popular exit are you applying differently as you build Permeon from day one?"
+          },
+          {
+            id: "eric-gonzalez",
+            commonGround: "Both are active in Calgary's HOUSE 831 builder scene, and Eric's 2M+ organic video reach pairs naturally with consumer mobile app distribution.",
+            topic: "If you were launching a brand-new consumer mobile app out of Calgary today, what kind of short-form story would actually break through?"
+          }
+        ]
+      },
+      {
+        id: "abdelrahman-ahmed",
+        name: "Abdelrahman Ahmed",
+        headline: "Full-Stack Software Engineer | Calgary Hackathon Builder",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["software-eng", "ai-ml", "student-emerging"],
+        facts: [
+          "Calgary-based full-stack software engineer who earned First-Class Honours in Computer Science in 2026.",
+          "Built Bottleneck Busters at Calgary's Oct 2026 IEEE Hackathon using React, FastAPI, LightGBM, and SUMO traffic simulation.",
+          "Regular in Calgary's Tech Thursday scene and co-built a Unity VR Calgary cycling simulator at MRUHacks."
+        ],
+        matches: [
+          {
+            id: "ethan-bayarsaikhan",
+            commonGround: "Remarkable domain match: you just built an ML traffic simulator (Bottleneck Busters) at IEEE Hackathon, and Ethan is CEO of $100K-backed traffic-planning startup BAETT.",
+            topic: "How do real municipal road-closure crews think about traffic modeling compared to what we simulated in SUMO and LightGBM?"
+          },
+          {
+            id: "sparshan-koirala",
+            commonGround: "BAETT's CTO builds AI-assisted mapping software for traffic accommodation—direct technical overlap with your full-stack and traffic-simulation stack.",
+            topic: "What's been the trickiest geospatial or mapping challenge scaling BAETT after winning SAIT's Bissett Seed Fund?"
+          },
+          {
+            id: "quint-lambrechts",
+            commonGround: "Fellow hands-on Calgary hackathon builder (NASA Space Apps Calgary & Calgary AI Bootcamp) looking to connect with local engineers.",
+            topic: "Which Calgary meetups or hackathons have been the most fun since you arrived on exchange from Belgium?"
+          }
+        ]
+      },
+      {
+        id: "alex",
+        name: "alex",
+        headline: "Founder Night Guest",
+        location: "Calgary, AB",
+        type: "interest-only",
+        fallbackReason: "Your Luma RSVP only lists your first name, so we skipped guessing your bio. Pick 1–2 topics below and we'll match you with the top 3 people in the room."
+      },
+      {
+        id: "aurrin-ventures",
+        name: "Aurrin Ventures",
+        headline: "Calgary Microgrant & Monthly Startup Pitch Community",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["investing-vc", "community-sales", "founder-operator"],
+        facts: [
+          "Calgary early-stage community founded in 2024 hosting monthly low-barrier pitch nights with non-dilutive $500–$1,000 microgrants.",
+          "Has run 12 events where 70 founders pitched, awarding 16 microgrants totaling $7,000 across 32 local ecosystem judges.",
+          "Co-founded by Abdul-Samad Olagunju and Ammar Al-Aghbari, with judges from Innovate Calgary, OCIF, RBCx, and local startups."
+        ],
+        matches: [
+          {
+            id: "rowan-feland",
+            commonGround: "High-momentum SAIT-born founder who spun QWIKIT into two shipped products heading into a Q1 2027 contractor pilot—prime Aurrin pitch-night energy.",
+            topic: "What would a fast microgrant or feedback from local Calgary judges unlock ahead of QWIKIT Plans' Q1 2027 pilot?"
+          },
+          {
+            id: "nicholas-irvine",
+            commonGround: "Young technical founder who already won a $10K USD startup prize as CTO of Solvo and keeps shipping rapid prototypes in Calgary.",
+            topic: "Having pitched at European Innovation Academy in Porto, how does Calgary's early-stage founder support compare?"
+          },
+          {
+            id: "max-hum",
+            commonGround: "Newly launched Boolean Moat Technologies (Sep 2026) with strong Absorb AI PM pedigree—great founder to plug into Aurrin's pitch and judge network.",
+            topic: "Are you looking to test Boolean Moat's first mobile apps with local founders, or jump into a future pitch night?"
+          }
+        ]
+      },
+      {
+        id: "austin-falconi",
+        name: "Austin Falconi",
+        headline: "Founder & COO @ Adhearts Media | Haskayne BCom '28",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "product-gtm", "student-emerging", "creative-media"],
+        facts: [
+          "Founded Calgary digital agency Adhearts Media in 2024, managing $100K+ in ad spend and listing-marketing campaigns.",
+          "Previously Managing Partner at Blue Wagon Landscaping, scaling to $50K/month across 700+ Calgary properties before exiting in 2024.",
+          "UCalgary Haskayne BCom student ('28), CUS Marketing Director, and 2nd-place finisher in the 2026 BMO Private Wealth Case Competition."
+        ],
+        matches: [
+          {
+            id: "brennan-mcbride",
+            commonGround: "Fellow Calgary student founder running a residential exterior business (Pro Grade Exteriors)—your Blue Wagon exit ($50K/mo) is his exact blueprint.",
+            topic: "How are you handling crew scheduling and local lead gen for Pro Grade Exteriors heading into next season?"
+          },
+          {
+            id: "mario-romero",
+            commonGround: "Built and ran Calgary window-cleaning startup Crystal Shades Services with a door-to-door sales team—instant camaraderie with your home-services & ad-agency world.",
+            topic: "Comparing door-to-door hustle vs. paid ads in Calgary home services—where did you see the best ROI?"
+          },
+          {
+            id: "ryan-lee",
+            commonGround: "Fellow Haskayne marketing builder in Calgary—Ryan runs B2B SaaS marketing operations at Tiller Digital while you run performance campaigns at Adhearts.",
+            topic: "How are your B2B SaaS clients thinking about paid creative and attribution right now compared to local service brands?"
+          }
+        ]
+      },
+      {
+        id: "azmain-abrer",
+        name: "Azmain Abrer",
+        headline: "Founder @ Permeon (Autonomous Oil & Gas AI)",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "ai-ml", "energy-climate", "hardware-deeptech"],
+        facts: [
+          "Founder of Permeon (2026), building an autonomous oil and gas company using AI agents to uncover overlooked hydrocarbon reservoirs.",
+          "Calgary serial founder who previously co-founded enterprise sentiment AI platform Popular (acquired) and worked on product at Braintoy.",
+          "Active builder on X (@AzmainAbrer) with early product experience across AI and robotics startups including Sparo, Moxie, and Donada."
+        ],
+        matches: [
+          {
+            id: "mat-de-gouville",
+            commonGround: "Both are Calgary AI founders building production B2B AI agents (Permeon vs. TideTech AI) and sharing the build-in-public journey on X.",
+            topic: "Where are you drawing the line between full agent autonomy and human-in-the-loop checkpoints for enterprise clients?"
+          },
+          {
+            id: "kunal-jaiswal",
+            commonGround: "Deep Calgary-area AI infrastructure founder (Parabolic Dapps, ex-BlackRock) publishing on distributed LLM inference and agent memory.",
+            topic: "For domain-heavy agent workflows like reservoir analysis, are you seeing self-hosted models catch up on reasoning and cost?"
+          },
+          {
+            id: "joshua-chau",
+            commonGround: "Brings hands-on Calgary energy & infrastructure engineering experience (TC Energy, Canadian Pacific, E-STAC meetup) that pairs with Permeon's sector focus.",
+            topic: "From inside traditional Alberta energy engineering teams, what actually convinces technical leads to trust a new AI workflow?"
+          }
+        ]
+      },
+      {
+        id: "brennan-mcbride",
+        name: "Brennan McBride",
+        headline: "Co-Founder @ Pro Grade Exteriors | MRU Finance '28",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["student-emerging", "founder-operator", "fintech"],
+        facts: [
+          "Mount Royal University BBA Finance student (2024–2028) specializing in Investment Fund Management and financial analysis.",
+          "Co-founded Pro Grade Exteriors in April 2025 with two partners, operating a Calgary residential window-cleaning venture.",
+          "Manages crews, bookings, payments, and local marketing while balancing finance studies and prior roles at Yard Force and Calgary Co-op."
+        ],
+        matches: [
+          {
+            id: "austin-falconi",
+            commonGround: "Austin scaled a Calgary exterior home-services business (Blue Wagon Landscaping) to $50K/month and exited before founding Adhearts Media.",
+            topic: "What was the single biggest operational bottleneck when you jumped from a small crew to 700+ Calgary properties?"
+          },
+          {
+            id: "mario-romero",
+            commonGround: "Wildly parallel track: both are MRU BBA Finance (Investment Fund Management) students who built Calgary residential window-cleaning businesses.",
+            topic: "How did we both end up in MRU Investment Fund Management AND running Calgary window-cleaning crews—what worked best for hiring?"
+          },
+          {
+            id: "safi-ullah",
+            commonGround: "Fellow Mount Royal University business grad & student-society leader in Calgary with a strong operations and entrepreneurship streak.",
+            topic: "How has transitioning from MRU student leadership into industrial supply chain at Vista Projects shaped your startup ideas?"
+          }
+        ]
+      },
+      {
+        id: "chris",
+        name: "Chris",
+        headline: "Founder Night Guest",
+        location: "Calgary, AB",
+        type: "interest-only",
+        fallbackReason: "Your Luma RSVP only lists your first name, so we skipped guessing your bio. Pick 1–2 topics below and we'll match you with the top 3 people in the room."
+      },
+      {
+        id: "daniel-nguyen",
+        name: "Daniel Nguyen",
+        headline: "Software Engineer & Builder @ Connecton (ex-Webvar)",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["software-eng", "ai-ml", "student-emerging"],
+        facts: [
+          "Built Connecton, a 3D isometric relationship app with Gemini AI drafts, recently demoed at Calgary's HOUSE 831.",
+          "Led the React 19 and TypeScript build of Helm, a multi-tenant CrowdStrike Falcon control plane, at Webvar/MaxTech (2025–2026).",
+          "Pursuing a SAIT Software Development BTech (2027); previously shipped full-stack apps at New Idea Machine and Empowered Futures."
+        ],
+        matches: [
+          {
+            id: "mason-brothers",
+            commonGround: "Fellow Calgary full-stack craftsman shipping independent AI developer products (ObjectiveRun billing gateway & Compondria studio).",
+            topic: "What did you learn building ObjectiveRun's AI billing & BYOK layer that most indie AI app builders overlook?"
+          },
+          {
+            id: "sarah-park",
+            commonGround: "You build playful, visually ambitious interfaces like 3D isometric Connecton, while Sarah is a Senior Product Designer at Motiv Venture Studio.",
+            topic: "How do you balance bold, memorable UI experiments with dead-simple clarity when designing AI products from zero?"
+          },
+          {
+            id: "quint-lambrechts",
+            commonGround: "You built a multi-tenant CrowdStrike cybersecurity control plane at Webvar, and Quint is a cybersecurity-focused CS student on exchange in Calgary.",
+            topic: "Coming from cybersecurity studies in Belgium, what security gaps stand out most in the wave of new AI apps?"
+          }
+        ]
+      },
+      {
+        id: "eric-gonzalez",
+        name: "Eric Gonzalez",
+        headline: "Documentary Filmmaker & Owner @ Boléro Studios",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["creative-media", "ai-ml", "founder-operator"],
+        facts: [
+          "Directed CPKC feature documentary Pulse of the Continent (CIFF 2025) and field-produced CBC Olympic content across Beijing, Paris, and Milan.",
+          "Hosts Calgary's AI Film Club at HOUSE 831 and consults with the National Film Board's innovation lab on AI storytelling.",
+          "Created viral AI-generated films including Destination Banff (415K+ IG views) and GTA Calgary/Vancouver trailers (2M+ organic views)."
+        ],
+        matches: [
+          {
+            id: "joshua-chau",
+            commonGround: "Fellow Calgary documentary filmmaker and photographer (documented Mercy Ships in Madagascar and local energy meetups).",
+            topic: "What was the most unexpected part of shooting documentary stories abroad with Mercy Ships compared to local Calgary shoots?"
+          },
+          {
+            id: "phil-roselli",
+            commonGround: "You know how to spark 2M+ organic views through creative AI storytelling, while Phil builds AI direct-response campaigns at Bloomio.",
+            topic: "Where do you see emotional brand storytelling and AI-driven direct response colliding for e-commerce brands in 2027?"
+          },
+          {
+            id: "austin-falconi",
+            commonGround: "Runs Calgary performance agency Adhearts Media ($100K+ ad spend)—great intersection of viral creative craft and paid media testing.",
+            topic: "Have you tested AI-generated video hooks in live paid campaigns yet, and how do audiences react?"
+          }
+        ]
+      },
+      {
+        id: "ethan-bayarsaikhan",
+        name: "Ethan Bayarsaikhan",
+        headline: "CEO & Co-Founder @ BAETT",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "software-eng", "ai-ml", "student-emerging"],
+        facts: [
+          "Co-founded BAETT (Blue and Everything Technologies) in March 2026, building AI-assisted map software automating traffic accommodation planning.",
+          "Won $100,000 in June 2026 from SAIT's Future Tech Bissett Seed Fund alongside co-founder and CTO Sparshan Koirala.",
+          "SAIT Software Development grad (2026) who previously worked as a COLAS asphalt paving labourer managing real-world road closures."
+        ],
+        matches: [
+          {
+            id: "abdelrahman-ahmed",
+            commonGround: "Abdelrahman just built Bottleneck Busters, an ML Calgary traffic simulator (LightGBM + SUMO), at the Oct 2026 IEEE Hackathon—direct domain overlap with BAETT.",
+            topic: "What traffic bottleneck patterns popped out in your Calgary SUMO simulation, and did you model construction lane closures?"
+          },
+          {
+            id: "aurrin-ventures",
+            commonGround: "After winning SAIT's $100K Bissett Seed Fund, connecting with Aurrin opens doors to 32 Calgary judges across Innovate Calgary, OCIF, and RBCx.",
+            topic: "Who in Aurrin's Calgary judge and investor network would be the best fit for an infrastructure/govtech AI startup scaling past seed?"
+          },
+          {
+            id: "faiq-zulkarnain",
+            commonGround: "Project Manager at Calgary venture builder Motiv Innovation Group with a UCalgary Data Science MSc—strong lens on B2B product delivery.",
+            topic: "When Motiv helps early technical teams turn a funded prototype into enterprise software, where do teams usually trip up first?"
+          }
+        ]
+      },
+      {
+        id: "evan-speaker",
+        name: "Evan Speaker",
+        headline: "Co-Founder & President @ FlowPilot | AI Dev @ AER",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "ai-ml", "software-eng", "student-emerging"],
+        facts: [
+          "Co-Founder & President of FlowPilot Technologies (Oct 2026), a Calgary agency delivering custom software and enterprise Claude/OpenAI rollouts.",
+          "Works concurrently as an AI Developer at the Alberta Energy Regulator (AER) and Lead Backend Developer at Athlete Arena.",
+          "Pursuing a BBA at SAIT (2026–2030); previously Software Engineer at BERM Holdings and two-time intern at Cubbi."
+        ],
+        matches: [
+          {
+            id: "mat-de-gouville",
+            commonGround: "Both build production enterprise AI agents and LLM rollouts out of Calgary (FlowPilot vs. TideTech AI)—ideal peer on architecture and scoping.",
+            topic: "When enterprises ask for self-hosted vs. API-backed AI agents, what security or governance questions come up most?"
+          },
+          {
+            id: "mason-brothers",
+            commonGround: "Runs Calgary software studio Compondria (including AI-app rescues) alongside his product ObjectiveRun—great agency-meets-product peer.",
+            topic: "How do you balance custom client studio work at Compondria with carving out focus for your own AI billing product?"
+          },
+          {
+            id: "azmain-abrer",
+            commonGround: "You build AI inside the Alberta Energy Regulator while Azmain builds autonomous oil & gas AI at Permeon—rare two-sided view of Alberta energy AI.",
+            topic: "How fast are Alberta oil and gas operators actually moving from AI curiosity to putting autonomous agents in production?"
+          }
+        ]
+      },
+      {
+        id: "faiq-zulkarnain",
+        name: "Faiq Zulkarnain",
+        headline: "Project Manager @ Motiv Innovation Group",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["product-gtm", "ai-ml", "energy-climate"],
+        facts: [
+          "Project Manager at Calgary venture builder Motiv Innovation Group since Dec 2025, guiding digital ventures from discovery to launch.",
+          "Previously led digital product delivery and data reporting at a Calgary wellness stealth startup (2024–2025).",
+          "Holds a UCalgary Master of Data Science & Analytics (2024) and worked as a Data Scientist at Calgary's TOSSA Sustainability Services."
+        ],
+        matches: [
+          {
+            id: "nastaran-tajoddin",
+            commonGround: "You previously led product & data at a Calgary wellness startup and now build ventures at Motiv; Nastaran is an Amgen biotech scientist diving into AI software.",
+            topic: "What parts of biotech or lab workflows feel most ripe for lightweight AI tools as you've been exploring software building?"
+          },
+          {
+            id: "ethan-bayarsaikhan",
+            commonGround: "BAETT just won $100K from SAIT's Bissett Seed Fund and is shifting from prototype to B2B rollout—right in Motiv's venture-building wheelhouse.",
+            topic: "How are you prioritizing your roadmap for BAETT between field-crew usability and municipal compliance requirements?"
+          },
+          {
+            id: "safi-ullah",
+            commonGround: "Both pair analytical backgrounds with Alberta energy/sustainability exposure (TOSSA Sustainability vs. PETRONAS & Vista Projects).",
+            topic: "Seeing industrial procurement up close at Vista Projects, where is data still trapped in spreadsheets and manual workflows?"
+          }
+        ]
+      },
+      {
+        id: "iskander-belouaar",
+        name: "Iskander Belouaar",
+        headline: "Calgary Tech Builder & Hackathon Lead",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["software-eng", "community-sales", "ai-ml"],
+        facts: [
+          "Led a Calgary hackathon team whose multilingual immigrant food-bank app was adopted by Muslim Food Bank and Community Services.",
+          "Active in Calgary's hands-on AI builder scene, including the Oct 2026 GrokBot build night at HOUSE 831 alongside local founders.",
+          "Engages closely with Calgary's emerging startup builders across edtech (StudyApp) and computer-vision sports tech (GoalPro)."
+        ],
+        matches: [
+          {
+            id: "abdelrahman-ahmed",
+            commonGround: "Fellow hands-on Calgary hackathon builder who ships community-oriented technical projects (traffic simulation & VR cycling).",
+            topic: "What's the coolest thing you've seen built at a Calgary hackathon lately—and what do you want to hack on next?"
+          },
+          {
+            id: "nicholas-irvine",
+            commonGround: "Fellow rapid shipper who turns hackathons into real apps (FIRE//WATCH wildfire dispatch and $10K winner Solvo).",
+            topic: "What separated Solvo from a weekend hackathon project when you turned it into a funded prototype?"
+          },
+          {
+            id: "aurrin-ventures",
+            commonGround: "You've already shipped a real-world app adopted by Muslim Food Bank—Aurrin's monthly microgrant pitch nights are built for builders like you.",
+            topic: "What do Aurrin judges look for most when a builder brings an early working prototype instead of a polished pitch deck?"
+          }
+        ]
+      },
+      {
+        id: "jihun-choi",
+        name: "Jihun Choi",
+        headline: "Founder Night Guest",
+        location: "Calgary, AB",
+        type: "interest-only",
+        fallbackReason: "We found a few namesakes online and didn't want to guess the wrong bio! Tap 1–2 topics below and we'll instantly pair you with the top 3 people in the room."
+      },
+      {
+        id: "joshua-chau",
+        name: "Joshua Chau",
+        headline: "Project Coordinator @ Graham & Documentary Videographer",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["hardware-deeptech", "energy-climate", "creative-media"],
+        facts: [
+          "UCalgary Mechanical Engineering grad (2020) working as Project Coordinator on Graham's Mechanical Water Team.",
+          "Previously held engineering roles at Canadian Pacific and TC Energy in Calgary, plus a 500kV BC Hydro substation contract.",
+          "Documentary photographer/videographer (joshuachau.com) who filmed Mercy Ships in Madagascar and covered Calgary's Oct 2026 E-STAC energy meetup."
+        ],
+        matches: [
+          {
+            id: "eric-gonzalez",
+            commonGround: "Fellow Calgary documentary filmmaker & creative experimenter (directed CPKC's Pulse of the Continent and hosts the HOUSE 831 AI Film Club).",
+            topic: "How are you blending traditional documentary craft with AI workflows in your AI Film Club without losing human authenticity?"
+          },
+          {
+            id: "rowan-feland",
+            commonGround: "You coordinate real-world construction & water infrastructure projects at Graham, while Rowan is building QWIKIT Plans to automate floor-plan takeoffs.",
+            topic: "How does QWIKIT Plans handle messy real-world PDF plan revisions when multiple trades need updated measurements?"
+          },
+          {
+            id: "zeynep",
+            commonGround: "Co-founder leading QWIKIT Plans' construction estimating UX ahead of a Q1 2027 pilot—your Graham project lens is gold.",
+            topic: "What's been the biggest surprise when you show automated takeoff workflows to contractors and estimators?"
+          }
+        ]
+      },
+      {
+        id: "kunal-jaiswal",
+        name: "Kunal Jaiswal",
+        headline: "Founder & AI Infra Engineer @ Parabolic Dapps",
+        location: "Cochrane / Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["ai-ml", "software-eng", "founder-operator", "fintech"],
+        facts: [
+          "Founder-developer of Calgary-based Parabolic Dapps Inc. (since 2022), building self-hosted AI infrastructure and developer tools.",
+          "Spent nearly 10 years at BlackRock in software and financial analytics before joining Vancouver blockchain firm ECAD Labs.",
+          "Publishes deep 2026 AI write-ups covering distributed Blackwell/Apple Silicon LLM inference and Claude Code MCP memory."
+        ],
+        matches: [
+          {
+            id: "mason-brothers",
+            commonGround: "Fellow Calgary indie AI infrastructure builder—your distributed LLM & MCP memory work pairs naturally with his ObjectiveRun AI billing gateway.",
+            topic: "How are you designing spend caps and BYOK routing in ObjectiveRun when teams mix cloud APIs with local or self-hosted endpoints?"
+          },
+          {
+            id: "azmain-abrer",
+            commonGround: "Building autonomous oil & gas AI agents at Permeon—your self-hosted inference and MCP memory work is directly relevant to heavy agent pipelines.",
+            topic: "Are Permeon's reservoir agents running on frontier APIs right now, or do energy data constraints push you toward self-hosted models?"
+          },
+          {
+            id: "phil-roselli",
+            commonGround: "Both bring deep financial-services tenure (10 yrs BlackRock vs. Canada's #1 digital banking app) into building 2026 AI companies out of Calgary.",
+            topic: "How did your background in regulated fintech shape how you think about trust and reliability in Bloomio's AI agents?"
+          }
+        ]
+      },
+      {
+        id: "mario-romero",
+        name: "Mario Romero",
+        headline: "High-Ticket Sales & Ex-Owner @ Crystal Shades | MRU",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["founder-operator", "community-sales", "student-emerging"],
+        facts: [
+          "Pursuing a BBA in Finance (Investment Fund Management) at Mount Royal University in Calgary (Class of 2029).",
+          "Founded and operated Calgary window-cleaning business Crystal Shades Services (2023–2026), hiring and leading a door-to-door sales team.",
+          "Worked in remote appointment setting for Movesmethod and residential solar sales for Calgary startup LUMI Renewables."
+        ],
+        matches: [
+          {
+            id: "brennan-mcbride",
+            commonGround: "Almost mirror journeys: both are MRU Finance (Investment Fund Management) students who built Calgary residential window-cleaning ventures.",
+            topic: "Did you start Pro Grade Exteriors with door-to-door canvassing too, and how are you keeping crews motivated in peak summer?"
+          },
+          {
+            id: "austin-falconi",
+            commonGround: "Austin scaled Calgary's Blue Wagon Landscaping to $50K/month before exiting and launching Adhearts Media—dream peer on local scaling.",
+            topic: "When you transitioned from running a local Calgary service business into digital marketing at Adhearts, what sales skills transferred best?"
+          },
+          {
+            id: "ryan-lee",
+            commonGround: "Your high-ticket sales & appointment-setting experience pairs cleanly with Ryan's B2B SaaS RevOps and marketing operations work at Tiller Digital.",
+            topic: "Where do you see the biggest handoff gap between marketing-generated leads and outbound sales reps in B2B SaaS?"
+          }
+        ]
+      },
+      {
+        id: "mason-brothers",
+        name: "Mason Brothers",
+        headline: "Owner & Full-Stack Engineer @ Compondria",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["software-eng", "founder-operator", "ai-ml"],
+        facts: [
+          "Runs Compondria (since 2018), a Calgary software studio building web apps, automation, and AI-app rescues for small businesses.",
+          "Building ObjectiveRun, an OpenAI-compatible AI usage billing gateway with prepaid credits, BYOK routing, spend caps, and Stripe top-ups.",
+          "UCalgary Electrical Engineering grad (2019) with prior engineering roles at Faire, Hitachi ID Systems, and Calgary-based Nanalysis."
+        ],
+        matches: [
+          {
+            id: "kunal-jaiswal",
+            commonGround: "Fellow Calgary technical founder deep in AI infrastructure (Parabolic Dapps' self-hosted LLM & MCP systems meet ObjectiveRun's billing gateway).",
+            topic: "With teams running hybrid Blackwell/Apple Silicon clusters alongside cloud APIs, what's missing in today's AI developer infra?"
+          },
+          {
+            id: "evan-speaker",
+            commonGround: "Both run Calgary custom-software & AI agencies (Compondria vs. FlowPilot) while building products—tons of shared agency-to-product lessons.",
+            topic: "What kind of client AI rescue or enterprise rollout requests are you seeing most in Calgary right now at FlowPilot?"
+          },
+          {
+            id: "daniel-nguyen",
+            commonGround: "Fellow sharp Calgary full-stack TypeScript engineer shipping creative AI apps (3D isometric Connecton) alongside enterprise software.",
+            topic: "How did you architect the 3D isometric UX and Gemini drafting flow in Connecton—and what are you shipping next?"
+          }
+        ]
+      },
+      {
+        id: "mat-de-gouville",
+        name: "Mat de Gouville",
+        headline: "Founder @ TideTech AI | Senior TPM & Engineer @ Contra",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["ai-ml", "founder-operator", "product-gtm", "software-eng"],
+        facts: [
+          "Founder of TideTech AI (since 2023), building self-hosted, production B2B AI agents and automation workflows for enterprise teams.",
+          "Technical Product Manager & Senior Software Engineer at Contra from Calgary, active on X as @matdegouville.",
+          "Brings 13+ years of product and engineering experience, including past builds for Louis Vuitton, Eurosport, and Renault Group."
+        ],
+        matches: [
+          {
+            id: "azmain-abrer",
+            commonGround: "Fellow Calgary AI agent founder active on X (@AzmainAbrer)—great peer to compare B2B agent reliability and enterprise sales.",
+            topic: "What's been the hardest technical hurdle moving Permeon's oil & gas agents from impressive demos to production trust?"
+          },
+          {
+            id: "evan-speaker",
+            commonGround: "Leading enterprise Claude/OpenAI rollouts at FlowPilot and AI dev at AER—direct overlap with TideTech AI's production B2B workflows.",
+            topic: "Are Calgary enterprises more excited about internal workflow agents or customer-facing AI tools right now?"
+          },
+          {
+            id: "max-hum",
+            commonGround: "Both bring seasoned product management chops (Contra & luxury enterprise vs. Absorb Software Create AI) into early Calgary AI startups.",
+            topic: "Coming out of PM roles into founding Boolean Moat, how are you keeping your first mobile build ruthlessly scoped?"
+          }
+        ]
+      },
+      {
+        id: "nastaran-tajoddin",
+        name: "Nastaran Tajoddin",
+        headline: "Scientist @ Amgen | PhD Analytical Chemistry",
+        location: "Vancouver, BC / Calgary network",
+        type: "researched",
+        confidence: "verified",
+        tags: ["health-bio", "ai-ml", "software-eng"],
+        facts: [
+          "Scientist at Amgen since 2023 focusing on biotech research, with strong interest in AI and automation for drug discovery.",
+          "Earned a PhD in Physical/Analytical Chemistry at Western University (2022) and an MS in Nanotechnology.",
+          "Began building software through AI-assisted coding and completed a Software Engineering 101 course in April 2026 to learn system architecture."
+        ],
+        matches: [
+          {
+            id: "max-hum",
+            commonGround: "Max jumped into Oxford's OxML (Health & Finance) as a non-traditional entrant and built Absorb's Create AI—great peer on crossing from domain expertise into AI products.",
+            topic: "As someone who crossed from finance/product into ML at Oxford and now behavioral apps, what helped you bridge theory to shipping?"
+          },
+          {
+            id: "sarah-park",
+            commonGround: "Senior Product Designer at Motiv Venture Studio who helps turn complex technical domains into intuitive software—huge help as you build your own tools.",
+            topic: "When a scientist or domain expert starts vibe-coding a prototype, what's the #1 UX habit that makes it feel like a real product?"
+          },
+          {
+            id: "faiq-zulkarnain",
+            commonGround: "Data scientist turned venture-studio PM at Motiv with prior Calgary wellness-startup experience—great connector into Alberta's builder ecosystem.",
+            topic: "How do Calgary venture studios like Motiv evaluate deep domain experts who want to spin a scientific workflow into software?"
+          }
+        ]
+      },
+      {
+        id: "nicholas-irvine",
+        name: "Nicholas Irvine",
+        headline: "Student Software Engineer @ Arcurve | ex-CTO @ Solvo",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["student-emerging", "software-eng", "ai-ml", "founder-operator"],
+        facts: [
+          "Student Software Engineer at Calgary's Arcurve since Sep 2026 after completing SAIT's Software Development diploma.",
+          "Served as CTO and sole developer of AI edtech startup Solvo, winning a $10,000 USD investment prize at EIA 2026 Porto.",
+          "Studying CS at University of Lethbridge (2026–2028) and built wildfire-dispatch app FIRE//WATCH at an Oct 2026 hackathon."
+        ],
+        matches: [
+          {
+            id: "rowan-feland",
+            commonGround: "Identical trajectory: both finished SAIT Software Development in 2026, moved into ULethbridge CS, and founded AI startups right out of school.",
+            topic: "How are you juggling University of Lethbridge CS classes while pushing QWIKIT toward its Q1 2027 contractor pilot?"
+          },
+          {
+            id: "sparshan-koirala",
+            commonGround: "Fellow SAIT 2026 technical co-founder (CTO of $100K-backed BAETT) who knows the exact leap from student coder to startup CTO.",
+            topic: "What changed most in your engineering workflow at BAETT once real seed capital and customer deadlines kicked in?"
+          },
+          {
+            id: "iskander-belouaar",
+            commonGround: "Fellow Calgary hackathon builder turning weekend sprints into real community apps (FIRE//WATCH wildfire dispatch vs. Muslim Food Bank app).",
+            topic: "How did your team get Muslim Food Bank to actually adopt and deploy a hackathon build in the real world?"
+          }
+        ]
+      },
+      {
+        id: "phil-roselli",
+        name: "Phil Roselli",
+        headline: "Founder @ Bloomio | ex-LTV.ai & Digital Banking Vet",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "ai-ml", "product-gtm", "fintech"],
+        facts: [
+          "Founder of Bloomio, an AI agent that spots high-intent shoppers missed by existing flows and launches segmented direct-response campaigns.",
+          "Selected as a Startup TNT Top 20 finalist (Oct 2026), SF Startup Labs alum, and recently secured funding for Bloomio.",
+          "20-year digital product veteran who launched Canada's #1 digital banking mobile app in 2018 and co-founded SaaS startup LTV.ai."
+        ],
+        matches: [
+          {
+            id: "max-hum",
+            commonGround: "Direct conceptual resonance: Bloomio models high-intent shopper behavior while Max's Boolean Moat studies behavioral decision-making in mobile apps.",
+            topic: "What behavioral decision patterns are you studying first at Boolean Moat, and how do you plan to validate them with real users?"
+          },
+          {
+            id: "kunal-jaiswal",
+            commonGround: "Fellow veteran who moved from deep financial services (10 yrs BlackRock) into building 2026 AI systems out of Calgary.",
+            topic: "With Bloomio scaling agentic commerce campaigns, where do you see self-hosted inference or MCP tooling paying off vs. frontier APIs?"
+          },
+          {
+            id: "ryan-lee",
+            commonGround: "Manages B2B SaaS marketing operations at Calgary's Tiller Digital and loves sharp martech experiments—great GTM sparring partner.",
+            topic: "When B2B and e-commerce teams ramp up ad spend, what retention or lifecycle gaps do you see them miss most often?"
+          }
+        ]
+      },
+      {
+        id: "quint-lambrechts",
+        name: "Quint Lambrechts",
+        headline: "Applied CS Exchange Student @ UCLL (Cybersecurity)",
+        location: "Calgary, AB (from Leuven, Belgium)",
+        type: "researched",
+        confidence: "verified",
+        tags: ["student-emerging", "software-eng", "ai-ml"],
+        facts: [
+          "Third-year Applied CS student at UC Leuven-Limburg (Belgium) specializing in cybersecurity, currently on Erasmus exchange in Calgary.",
+          "Completed the Nov 2026 Calgary AI Bootcamp run by Calgary Economic Development, TalentED Greater Calgary, and Skills for Change.",
+          "Built AI space museum After the Mission at NASA Space Apps Calgary (Nov 2026) and earned Cisco Ethical Hacker certification."
+        ],
+        matches: [
+          {
+            id: "daniel-nguyen",
+            commonGround: "Daniel built a multi-tenant CrowdStrike cybersecurity control plane in Calgary and ships creative AI demos—spot-on local connection for your security + AI focus.",
+            topic: "What was it like building a CrowdStrike Falcon control plane in React/TypeScript, and what's your favorite part of Calgary's dev scene?"
+          },
+          {
+            id: "abdelrahman-ahmed",
+            commonGround: "Fellow recent CS builder active across Calgary hackathons (IEEE Hackathon, MRUHacks) and Tech Thursday.",
+            topic: "Which local Calgary tech events or build nights are must-visits before my exchange wraps up?"
+          },
+          {
+            id: "iskander-belouaar",
+            commonGround: "Active Calgary hackathon lead and HOUSE 831 build-night regular who connects builders across the local startup scene.",
+            topic: "How do Calgary's weekend hackathons and build nights compare for finding serious co-founders or collaborators?"
+          }
+        ]
+      },
+      {
+        id: "rowan-feland",
+        name: "Rowan Feland",
+        headline: "Co-Founder & CEO @ QWIKIT Software Solutions",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "software-eng", "ai-ml", "student-emerging"],
+        facts: [
+          "Co-founded Calgary startup QWIKIT Software Solutions in Aug 2026 with CTO Zeynep Camgoz, spinning out of a SAIT capstone.",
+          "Building QWIKIT Jobs (truthful ATS resume matching) and QWIKIT Plans (computer-vision floor-plan PDF takeoffs for contractors).",
+          "Earned a SAIT Software Development diploma in 2026 and is completing a Computer Science BSc at University of Lethbridge."
+        ],
+        matches: [
+          {
+            id: "joshua-chau",
+            commonGround: "Mechanical engineer & Project Coordinator at Calgary construction firm Graham—prime industry insider to pressure-test QWIKIT Plans before your Q1 2027 pilot.",
+            topic: "When plan revisions drop mid-project at Graham, where do estimators and trades lose the most time re-measuring drawings?"
+          },
+          {
+            id: "nicholas-irvine",
+            commonGround: "Exact same SAIT 2026 to ULethbridge CS track, and Nicholas already won a $10K startup prize as CTO of Solvo.",
+            topic: "How did your EIA Porto pitch experience shape how you validate early startup ideas while studying at ULethbridge?"
+          },
+          {
+            id: "aurrin-ventures",
+            commonGround: "Calgary's monthly non-dilutive microgrant pitch community is a natural stage for QWIKIT ahead of your January/Q1 2027 pilot.",
+            topic: "What makes a construction-tech or dev-tool pitch stand out most to Aurrin's Calgary judges?"
+          }
+        ]
+      },
+      {
+        id: "ryan-lee",
+        name: "Ryan Lee",
+        headline: "Marketing Operations Manager @ Tiller Digital",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["product-gtm", "community-sales", "founder-operator"],
+        facts: [
+          "Manages marketing operations at Calgary B2B SaaS agency Tiller Digital (since July 2026), previously in RevOps at Vistage Canada.",
+          "Haskayne School of Business Marketing grad who actively mentors Calgary commerce students at local networking events.",
+          "Founded Calgary Gravity Sports Association in 2025 and recently built SlopSight, a witty web app flagging AI workslop."
+        ],
+        matches: [
+          {
+            id: "phil-roselli",
+            commonGround: "Both obsess over modern marketing performance and retention—Bloomio's AI direct-response engine pairs naturally with your SaaS marketing-ops craft at Tiller.",
+            topic: "What broke your app after the Bloomio whitepaper hit #1 on Reddit, and how are you structuring GTM ops as you scale?"
+          },
+          {
+            id: "austin-falconi",
+            commonGround: "Fellow Haskayne marketing builder running paid media at Adhearts Media—fun compare-and-contrast between local performance ads and B2B SaaS RevOps.",
+            topic: "What's working best on paid acquisition right now for Adhearts clients that B2B SaaS marketers are totally sleeping on?"
+          },
+          {
+            id: "eric-gonzalez",
+            commonGround: "You just built SlopSight to call out AI workslop, while Eric sits at the opposite pole crafting 2M-view, high-taste AI films—guaranteed great debate.",
+            topic: "Where's the line between soulless AI slop and genuinely original AI filmmaking in your HOUSE 831 AI Film Club?"
+          }
+        ]
+      },
+      {
+        id: "safi-ullah",
+        name: "Safi Ullah",
+        headline: "Junior Buyer @ Vista Projects | MRU Supply Chain Grad",
+        location: "Calgary / Airdrie, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["student-emerging", "energy-climate", "community-sales"],
+        facts: [
+          "Junior Buyer at Calgary industrial engineering firm Vista Projects since Sep 2026, following logistics roles at FMi Logistics.",
+          "Mount Royal University Supply Chain Management grad who served as Vice President of MRU's Supply Chain Student Society.",
+          "Completed a 2025 supply-chain internship at PETRONAS Canada in Calgary and actively explores entrepreneurship."
+        ],
+        matches: [
+          {
+            id: "brennan-mcbride",
+            commonGround: "Fellow Mount Royal University business builder in Calgary blending operations discipline with active entrepreneurship.",
+            topic: "What's been the biggest surprise running real crews and bookings at Pro Grade Exteriors while studying Finance at MRU?"
+          },
+          {
+            id: "faiq-zulkarnain",
+            commonGround: "Bridges Alberta energy/sustainability (TOSSA) with digital venture building at Motiv Innovation Group—ideal connector for industrial-tech ideas.",
+            topic: "Are you seeing more Calgary founders tackle industrial, logistics, or supply-chain bottlenecks right now at Motiv?"
+          },
+          {
+            id: "sparshan-koirala",
+            commonGround: "BAETT modernizes legacy field/infrastructure workflows (road construction) with AI—great case study for industrial & procurement modernization.",
+            topic: "How did you convince traditional field and road-construction teams to adopt an AI mapping tool like BAETT?"
+          }
+        ]
+      },
+      {
+        id: "sarah-park",
+        name: "Sarah Park",
+        headline: "Senior Product Designer @ Motiv Venture Studio",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["product-gtm", "creative-media", "ai-ml"],
+        facts: [
+          "Senior Product Designer at Calgary venture builder Motiv since April 2026, helping shape early-stage startups from concept to launch.",
+          "Contributed product design across Motiv Venture Studio companies, including Resin8's AI equipment marketplace graduation in Oct 2026.",
+          "Previously designed UX/UI for Brookfield Sustainability Institute's Global Mass Timber Database and autonomous-vehicle platform Data Bahn."
+        ],
+        matches: [
+          {
+            id: "zeynep",
+            commonGround: "Co-founder leading React/Figma UI/UX for QWIKIT Plans' construction takeoff app—your Mass Timber & Resin8 industrial UX work is a dream match.",
+            topic: "How are you designing QWIKIT Plans so contractors trust computer-vision floor-plan measurements at a glance?"
+          },
+          {
+            id: "daniel-nguyen",
+            commonGround: "Calgary full-stack builder who ships visually bold AI interfaces like 3D isometric Connecton—great designer-meets-engineer chemistry.",
+            topic: "What inspired going 3D isometric for Connecton, and how did users react at the HOUSE 831 live demo?"
+          },
+          {
+            id: "nastaran-tajoddin",
+            commonGround: "Amgen biotech PhD scientist teaching herself software architecture and AI building—would love your perspective on framing complex domain UX.",
+            topic: "What kind of scientific or biotech tool have you been itching to build now that AI makes prototyping so fast?"
+          }
+        ]
+      },
+      {
+        id: "sparshan-koirala",
+        name: "Sparshan Koirala",
+        headline: "Co-Founder & CTO @ BAETT",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "verified",
+        tags: ["founder-operator", "software-eng", "ai-ml", "student-emerging"],
+        facts: [
+          "Co-founder & CTO of Calgary startup BAETT, building AI-assisted map software that automates traffic accommodation planning.",
+          "Won $100,000 in June 2026 from SAIT's Future Tech Bissett Seed Fund alongside co-founder Ethan Bayarsaikhan.",
+          "Studied Software Development at SAIT (2025–2026) after working as a Frontend Developer and UI Designer at Geofinity in Nepal."
+        ],
+        matches: [
+          {
+            id: "abdelrahman-ahmed",
+            commonGround: "Just built Bottleneck Busters, an ML Calgary traffic simulator (LightGBM + SUMO), at the Oct 2026 IEEE Hackathon—immediate technical kinship.",
+            topic: "How did your team wire up SUMO traffic simulation with FastAPI and LightGBM in a single hackathon weekend?"
+          },
+          {
+            id: "zeynep",
+            commonGround: "Fellow SAIT 2026 co-founder who blends UI/UX design craft with spatial/computer-vision software for physical-world contractors (QWIKIT Plans).",
+            topic: "As fellow SAIT builders making spatial tools for field pros, what UI patterns made complex maps or floor plans click for users?"
+          },
+          {
+            id: "nicholas-irvine",
+            commonGround: "Fellow SAIT Software Development 2026 grad who served as startup CTO (Solvo, $10K EIA winner)—great peer on technical leadership.",
+            topic: "What's been your favorite engineering lesson jumping between Arcurve client builds and your own startup CTO work?"
+          }
+        ]
+      },
+      {
+        id: "thomas",
+        name: "Thomas",
+        headline: "Founder Night Guest",
+        location: "Calgary, AB",
+        type: "interest-only",
+        fallbackReason: "Your Luma RSVP only lists your first name, so we skipped guessing your bio. Pick 1–2 topics below and we'll match you with the top 3 people in the room."
+      },
+      {
+        id: "will",
+        name: "Will",
+        headline: "Founder Night Guest",
+        location: "Calgary, AB",
+        type: "interest-only",
+        fallbackReason: "Your Luma RSVP only lists your first name, so we skipped guessing your bio. Pick 1–2 topics below and we'll match you with the top 3 people in the room."
+      },
+      {
+        id: "zeynep",
+        name: "Zeynep",
+        headline: "Co-Founder @ QWIKIT Software Solutions (likely Zeynep Camgoz)",
+        location: "Calgary, AB",
+        type: "researched",
+        confidence: "best-match",
+        tags: ["founder-operator", "software-eng", "ai-ml", "creative-media", "student-emerging"],
+        facts: [
+          "Co-founded Calgary's QWIKIT Software Solutions with fellow attendee Rowan Feland after building QWIKIT as a SAIT 2026 capstone.",
+          "Leads frontend, Figma UI/UX, and product experience for QWIKIT Plans—automated computer-vision building takeoffs from floor-plan PDFs.",
+          "Preparing for QWIKIT Plans' Q1 2027 contractor pilot after presenting at SAIT CAPCON 2026 and the Alberta Corridor Technical Symposium."
+        ],
+        matches: [
+          {
+            id: "sarah-park",
+            commonGround: "Senior Product Designer at Motiv Venture Studio who designed UX for construction/industrial platforms (Mass Timber & Resin8)—spot-on mentor before your Q1 pilot.",
+            topic: "When designing for traditional industries like construction or equipment markets, how do you earn user trust in AI-generated numbers?"
+          },
+          {
+            id: "sparshan-koirala",
+            commonGround: "Fellow SAIT 2026 co-founder who also blends UI design with spatial AI software for physical-world crews (BAETT's $100K-backed traffic maps).",
+            topic: "How did you and Ethan turn your SAIT student project into a $100K seed win, and what UX tweaks mattered most to early users?"
+          },
+          {
+            id: "joshua-chau",
+            commonGround: "Mechanical engineer & Project Coordinator at Calgary construction firm Graham—direct firsthand feedback on plan revisions and estimating pain.",
+            topic: "When a revised floor plan lands mid-project at Graham, which measurements cause the biggest headache for your teams?"
+          }
+        ]
+      }
+    ];
+
+    const ATTENDEE_MAP = Object.fromEntries(ATTENDEES.map(a => [a.id, a]));
+    const RESEARCHED_ATTENDEES = ATTENDEES.filter(a => a.type === "researched");
+
+    // Storage for "Met" check-offs
+    const STORAGE_KEY = "founder_night_met_v1";
+    function loadMetMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+    function saveMetMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+    function isMet(viewerKey, targetId) {
+      const map = loadMetMap();
+      return Boolean(map[`${viewerKey}::${targetId}`]);
+    }
+    function toggleMet(viewerKey, targetId) {
+      const map = loadMetMap();
+      const key = `${viewerKey}::${targetId}`;
+      map[key] = !map[key];
+      saveMetMap(map);
+      return map[key];
+    }
+
+    // Utilities
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getGradient(seedStr) {
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+        hash |= 0;
+      }
+      return AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
+    }
+
+    function normalize(str) {
+      return str.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    }
+
+    function fuzzyScore(query, target) {
+      const q = normalize(query);
+      const t = normalize(target);
+      if (!q) return 1;
+      if (t === q) return 100;
+      if (t.startsWith(q)) return 90;
+      const words = t.split(/\s+/);
+      if (words.some(w => w.startsWith(q))) return 80;
+      if (t.includes(q)) return 65;
+      // Subsequence match for minor typos
+      let qi = 0;
+      for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+        if (t[ti] === q[qi]) qi++;
+      }
+      if (qi === q.length) return 40;
+      return 0;
+    }
+
+    // Dynamic Interest Matcher (for first-name-only, walk-ins, and "Not you?" fallback)
+    function getTopicLabel(id) {
+      const found = INTEREST_TOPICS.find(t => t.id === id);
+      return found ? found.label : id;
+    }
+
+    function buildDynamicIcebreaker(person, selectedTags) {
+      const tagLabels = selectedTags.map(getTopicLabel).join(" + ");
+      const customPrompts = {
+        "max-hum": "Ask Max what behavioral decision-making patterns he's testing in Boolean Moat's first mobile apps—and how his Absorb AI PM days shaped it.",
+        "phil-roselli": "Ask Phil what happened when Bloomio's whitepaper hit #1 on Reddit and broke their app—and how he thinks about agentic commerce.",
+        "aurrin-ventures": "Ask about upcoming Calgary pitch nights, how the $500–$1,000 non-dilutive microgrants work, and what makes a 3-minute pitch memorable.",
+        "azmain-abrer": "Ask Azmain how Permeon is deploying autonomous AI agents in oil & gas—and what carried over from his Popular acquisition.",
+        "eric-gonzalez": "Ask Eric about hosting Calgary's AI Film Club at HOUSE 831 and how his viral GTA Calgary / Destination Banff films came together.",
+        "rowan-feland": "Ask Rowan how QWIKIT went from a SAIT capstone to two products heading into a Q1 2027 construction-tech pilot.",
+        "ethan-bayarsaikhan": "Ask Ethan how his real-world asphalt paving crew experience turned into a $100K-backed AI traffic-planning startup at BAETT.",
+        "sparshan-koirala": "Ask Sparshan about the hardest geospatial/AI mapping problem he's solved as CTO of BAETT since winning SAIT's Bissett Seed Fund.",
+        "mat-de-gouville": "Ask Mat how TideTech AI gets enterprise teams comfortable running self-hosted AI agents in production.",
+        "kunal-jaiswal": "Ask Kunal about his distributed Blackwell/Apple Silicon LLM inference experiments and what he's building at Parabolic Dapps.",
+        "mason-brothers": "Ask Mason about the wildest AI-app rescues he's seen at Compondria and why he built ObjectiveRun for AI usage billing.",
+        "evan-speaker": "Ask Evan how he balances building AI at the Alberta Energy Regulator while scaling FlowPilot's enterprise Claude/OpenAI rollouts.",
+        "daniel-nguyen": "Ask Daniel about building 3D isometric relationship app Connecton and demoing live at Calgary's HOUSE 831.",
+        "sarah-park": "Ask Sarah how Motiv Venture Studio takes zero-to-one industrial and AI startups like Resin8 from raw idea to clean product UX.",
+        "faiq-zulkarnain": "Ask Faiq what separates Calgary ventures that launch fast from the ones that stall during discovery at Motiv Innovation Group.",
+        "austin-falconi": "Ask Austin how he scaled Blue Wagon Landscaping to $50K/month before exiting—and what's working in paid ads at Adhearts Media.",
+        "ryan-lee": "Ask Ryan about building SlopSight to roast AI workslop—and what B2B SaaS marketing ops teams get wrong right now.",
+        "nicholas-irvine": "Ask Nicholas about winning a $10K investment prize in Porto as CTO of Solvo and balancing Arcurve with ULethbridge CS.",
+        "abdelrahman-ahmed": "Ask Abdelrahman about building Bottleneck Busters traffic simulation at Calgary's IEEE Hackathon and his Unity VR cycling sim.",
+        "iskander-belouaar": "Ask Iskander how his Calgary hackathon team got their multilingual food-bank app adopted by Muslim Food Bank in production.",
+        "joshua-chau": "Ask Joshua how he balances water infrastructure projects at Graham with documentary filmmaking for Mercy Ships and Calgary energy meetups.",
+        "nastaran-tajoddin": "Ask Nastaran what drew her from Amgen biotech research into learning software architecture and AI-assisted building.",
+        "brennan-mcbride": "Ask Brennan how he balances MRU Investment Fund Management studies with running local crews at Pro Grade Exteriors.",
+        "mario-romero": "Ask Mario what door-to-door sales lessons from Crystal Shades and LUMI Renewables translate best to high-ticket closing.",
+        "quint-lambrechts": "Ask Quint how Calgary's AI Bootcamp and NASA Space Apps compare to the tech scene back home in Leuven, Belgium.",
+        "safi-ullah": "Ask Safi where he sees the biggest untapped software or startup opportunities inside Calgary's industrial supply-chain world.",
+        "zeynep": "Ask Zeynep about designing QWIKIT Plans' computer-vision takeoff experience for contractors ahead of their Q1 2027 pilot."
+      };
+      return {
+        commonGround: `Strong fit for your focus on ${tagLabels}—${person.name} (${person.headline}) is one of the best people in the room to connect with.`,
+        topic: customPrompts[person.id] || `Ask ${person.name.split(" ")[0]} what they're most excited to build or explore in Calgary over the next 6 months.`
+      };
+    }
+
+    function computeInterestMatches(selectedTags, excludeId = null) {
+      const scored = RESEARCHED_ATTENDEES
+        .filter(p => p.id !== excludeId)
+        .map(person => {
+          const overlap = selectedTags.filter(tag => person.tags.includes(tag));
+          let score = overlap.length * 10;
+          if (person.confidence === "verified") score += 2.5;
+          // Boost high-signal room connectors for specialized topics
+          if (selectedTags.includes("investing-vc") && (person.id === "aurrin-ventures" || person.id === "phil-roselli" || person.id === "ethan-bayarsaikhan")) score += 6;
+          if (selectedTags.includes("creative-media") && (person.id === "eric-gonzalez" || person.id === "sarah-park")) score += 4;
+          if (selectedTags.includes("energy-climate") && (person.id === "azmain-abrer" || person.id === "joshua-chau")) score += 3;
+          // Deterministic tie-breaker so order is clean and varied by tag combo
+          const seed = (person.id.charCodeAt(0) + selectedTags.join("").length * 7) % 10;
+          score += seed * 0.05;
+          return { person, score, overlap };
+        })
+        .sort((a, b) => b.score - a.score);
+
+      // Avoid pairing direct co-founders together in the top 3
+      const picked = [];
+      const cofounderGroups = [
+        new Set(["ethan-bayarsaikhan", "sparshan-koirala"]),
+        new Set(["rowan-feland", "zeynep"]),
+        new Set(["faiq-zulkarnain", "sarah-park"])
+      ];
+
+      for (const item of scored) {
+        if (picked.length >= 3) break;
+        const conflicts = picked.some(p =>
+          cofounderGroups.some(g => g.has(p.person.id) && g.has(item.person.id))
+        );
+        if (!conflicts) picked.push(item);
+      }
+
+      return picked.map(({ person }) => {
+        const dynamic = buildDynamicIcebreaker(person, selectedTags);
+        return {
+          id: person.id,
+          commonGround: dynamic.commonGround,
+          topic: dynamic.topic
+        };
+      });
+    }
+
+    // DOM refs
+    const landingView = document.getElementById("landingView");
+    const resultsView = document.getElementById("resultsView");
+    const interestView = document.getElementById("interestView");
+    const interestKicker = document.getElementById("interestKicker");
+    const interestTitle = document.getElementById("interestTitle");
+    const interestSubtitle = document.getElementById("interestSubtitle");
+    const interestChips = document.getElementById("interestChips");
+    const generateInterestMatchesBtn = document.getElementById("generateInterestMatchesBtn");
+    const interestResultsContainer = document.getElementById("interestResultsContainer");
+    const nameInput = document.getElementById("nameInput");
+    const clearInputBtn = document.getElementById("clearInputBtn");
+    const dropdownList = document.getElementById("dropdownList");
+    const switchBtn = document.getElementById("switchBtn");
+    const homeLogo = document.getElementById("homeLogo");
+    const roomBtn = document.getElementById("roomBtn");
+    const roomDrawer = document.getElementById("roomDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const drawerFilter = document.getElementById("drawerFilter");
+    const drawerList = document.getElementById("drawerList");
+
+    // App State
+    let dropdownItems = [];
+    let activeIndex = -1;
+    let currentInterestContext = {
+      viewerKey: "",
+      displayName: "",
+      excludeId: null,
+      selectedTags: []
+    };
+
+    // Rendering Match Cards (shared by researched & interest-matched flows)
+    function renderMatchCardsMarkup(viewerKey, matches, headingText = "Your Top 3 People to Meet") {
+      const rankLabels = ["#1 Best Match", "#2 Strong Match", "#3 Great Intro"];
+      const metCount = matches.filter(m => isMet(viewerKey, m.id)).length;
+      const isComplete = metCount === matches.length && matches.length > 0;
+
+      const cardsHtml = matches.map((match, idx) => {
+        const target = ATTENDEE_MAP[match.id];
+        if (!target) return "";
+        const met = isMet(viewerKey, target.id);
+        const factsHtml = target.facts.map(f => `<li>${escapeHtml(f)}</li>`).join("");
+
+        return `
+          <article class="match-card ${met ? "is-met" : ""}" data-match-id="${target.id}">
+            <div class="match-top">
+              <div class="avatar lg" style="background:${getGradient(target.name)}">${escapeHtml(getInitials(target.name))}</div>
+              <div class="match-head-info">
+                <div class="rank-row">
+                  <span class="rank-badge">${met ? "Met ✓" : rankLabels[idx] || `#${idx + 1} Match`}</span>
+                </div>
+                <h3 class="match-name">${escapeHtml(target.name)}</h3>
+                <p class="match-headline">${escapeHtml(target.headline)}</p>
+              </div>
+            </div>
+
+            <div class="match-block">
+              <div class="block-label">What you have in common</div>
+              <p class="common-text">${escapeHtml(match.commonGround)}</p>
+            </div>
+
+            <div class="topic-box">
+              <div class="block-label">Start with this topic</div>
+              <p class="topic-quote">“${escapeHtml(match.topic)}”</p>
+            </div>
+
+            <div class="match-block" style="margin-bottom:0;">
+              <div class="block-label">3 quick facts to know</div>
+              <ul class="facts-list">${factsHtml}</ul>
+            </div>
+
+            <div class="match-actions">
+              <button
+                type="button"
+                class="met-btn ${met ? "active" : ""}"
+                data-action="toggle-met"
+                data-viewer="${escapeHtml(viewerKey)}"
+                data-target="${target.id}"
+              >
+                <span>${met ? "✓ Met them" : "Mark as met"}</span>
+              </button>
+              <button
+                type="button"
+                class="peek-btn"
+                data-action="open-attendee"
+                data-target="${target.id}"
+              >
+                See ${escapeHtml(target.name.split(" ")[0])}'s matches &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <div class="section-head">
+          <h2 class="section-title">${escapeHtml(headingText)}</h2>
+          <span class="met-counter ${isComplete ? "complete" : ""}" id="metCounter">
+            ${metCount} / ${matches.length} met
+          </span>
+        </div>
+        <div class="matches-stack">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function showLanding() {
+      landingView.classList.remove("hidden");
+      resultsView.classList.add("hidden");
+      interestView.classList.add("hidden");
+      switchBtn.classList.add("hidden");
+      nameInput.value = "";
+      clearInputBtn.classList.remove("visible");
+      closeDropdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => nameInput.focus(), 60);
+    }
+
+    function showResearchedAttendee(id) {
+      const person = ATTENDEE_MAP[id];
+      if (!person) return;
+      if (person.type === "interest-only") {
+        openInterestPicker({
+          viewerKey: `guest-${person.id}`,
+          displayName: person.name,
+          kicker: "Registered Guest • Quick Personalization",
+          subtitle: person.fallbackReason,
+          excludeId: null
+        });
+        return;
+      }
+
+      closeDropdown();
+      landingView.classList.add("hidden");
+      interestView.classList.add("hidden");
+      resultsView.classList.remove("hidden");
+      switchBtn.classList.remove("hidden");
+
+      const confidenceText = person.confidence === "verified"
+        ? "Researched from Calgary public profiles"
+        : "Best local match — common name in Calgary";
+
+      const selfFactsHtml = person.facts.map(f => `<li>${escapeHtml(f)}</li>`).join("");
+
+      resultsView.innerHTML = `
+        <section class="self-card" aria-label="Your profile">
+          <div class="self-header">
+            <div class="avatar lg" style="background:${getGradient(person.name)}">${escapeHtml(getInitials(person.name))}</div>
+            <div class="self-meta">
+              <div class="self-kicker">Your Room Brief • ${escapeHtml(person.location)}</div>
+              <h1 class="self-name">${escapeHtml(person.name)}</h1>
+              <p class="self-headline">${escapeHtml(person.headline)}</p>
+            </div>
+          </div>
+          <ul class="facts-list">${selfFactsHtml}</ul>
+          <div class="self-footer">
+            <span class="confidence-note">${escapeHtml(confidenceText)}</span>
+            <button type="button" class="link-btn" id="notYouFallbackBtn">Not you? Match by interests</button>
+          </div>
+        </section>
+
+        <div id="researchedMatchesContainer">
+          ${renderMatchCardsMarkup(person.id, person.matches, "Your Top 3 People to Meet")}
+        </div>
+      `;
+
+      document.getElementById("notYouFallbackBtn").addEventListener("click", () => {
+        openInterestPicker({
+          viewerKey: `custom-${person.id}`,
+          displayName: person.name,
+          kicker: "Interest-Based Matching",
+          subtitle: `No problem—pick 1 or 2 topics you're focused on tonight and we'll generate fresh top 3 introductions for you.`,
+          excludeId: person.id
+        });
+      });
+
+      bindMatchCardActions(resultsView, person.id, person.matches);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openInterestPicker({ viewerKey, displayName, kicker, subtitle, excludeId }) {
+      closeDropdown();
+      landingView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+      interestView.classList.remove("hidden");
+      switchBtn.classList.remove("hidden");
+
+      currentInterestContext = {
+        viewerKey,
+        displayName,
+        excludeId,
+        selectedTags: []
+      };
+
+      interestKicker.textContent = kicker || "Quick Personalization";
+      interestTitle.textContent = `Welcome, ${displayName}!`;
+      interestSubtitle.textContent = subtitle;
+      interestResultsContainer.classList.add("hidden");
+      interestResultsContainer.innerHTML = "";
+      generateInterestMatchesBtn.disabled = true;
+      generateInterestMatchesBtn.textContent = "Pick 1–2 topics to see matches";
+
+      renderInterestChips();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderInterestChips() {
+      interestChips.innerHTML = INTEREST_TOPICS.map(topic => {
+        const selected = currentInterestContext.selectedTags.includes(topic.id);
+        return `
+          <button
+            type="button"
+            class="interest-chip ${selected ? "selected" : ""}"
+            data-topic="${topic.id}"
+            aria-pressed="${selected}"
+          >
+            ${escapeHtml(topic.label)}
+          </button>
+        `;
+      }).join("");
+
+      interestChips.querySelectorAll(".interest-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const topicId = btn.dataset.topic;
+          const tags = currentInterestContext.selectedTags;
+          const idx = tags.indexOf(topicId);
+          if (idx >= 0) {
+            tags.splice(idx, 1);
+          } else {
+            if (tags.length >= 2) tags.shift();
+            tags.push(topicId);
+          }
+          renderInterestChips();
+          const hasTags = tags.length > 0;
+          generateInterestMatchesBtn.disabled = !hasTags;
+          generateInterestMatchesBtn.textContent = hasTags
+            ? `Show my top 3 matches (${tags.length} selected)`
+            : "Pick 1–2 topics to see matches";
+        });
+      });
+    }
+
+    generateInterestMatchesBtn.addEventListener("click", () => {
+      if (currentInterestContext.selectedTags.length === 0) return;
+      const matches = computeInterestMatches(
+        currentInterestContext.selectedTags,
+        currentInterestContext.excludeId
+      );
+      const labelList = currentInterestContext.selectedTags.map(getTopicLabel).join(" + ");
+      interestResultsContainer.classList.remove("hidden");
+      interestResultsContainer.innerHTML = renderMatchCardsMarkup(
+        currentInterestContext.viewerKey,
+        matches,
+        `Top 3 for ${labelList}`
+      );
+      bindMatchCardActions(interestResultsContainer, currentInterestContext.viewerKey, matches);
+      interestResultsContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function bindMatchCardActions(container, viewerKey, matches) {
+      container.querySelectorAll('[data-action="toggle-met"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          const nowMet = toggleMet(viewerKey, targetId);
+          const card = btn.closest(".match-card");
+          if (card) {
+            card.classList.toggle("is-met", nowMet);
+            const rankBadge = card.querySelector(".rank-badge");
+            const idx = matches.findIndex(m => m.id === targetId);
+            const rankLabels = ["#1 Best Match", "#2 Strong Match", "#3 Great Intro"];
+            if (rankBadge) {
+              rankBadge.textContent = nowMet ? "Met ✓" : (rankLabels[idx] || `#${idx + 1} Match`);
+            }
+          }
+          btn.classList.toggle("active", nowMet);
+          btn.innerHTML = `<span>${nowMet ? "✓ Met them" : "Mark as met"}</span>`;
+
+          const metCount = matches.filter(m => isMet(viewerKey, m.id)).length;
+          const counterEl = container.querySelector("#metCounter");
+          if (counterEl) {
+            counterEl.textContent = `${metCount} / ${matches.length} met`;
+            counterEl.classList.toggle("complete", metCount === matches.length);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-action="open-attendee"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          showResearchedAttendee(btn.dataset.target);
+        });
+      });
+    }
+
+    // Autocomplete Dropdown
+    function renderDropdown(query) {
+      const trimmed = query.trim();
+      const scored = ATTENDEES
+        .map(person => ({ person, score: fuzzyScore(trimmed, person.name) }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name));
+
+      dropdownItems = scored.map(item => ({ type: "attendee", person: item.person }));
+
+      // Offer walk-in option if user typed at least 2 chars and no exact full-name match
+      const hasExact = scored.some(item => normalize(item.person.name) === normalize(trimmed));
+      if (trimmed.length >= 2 && !hasExact) {
+        dropdownItems.push({ type: "walkin", rawName: trimmed });
+      }
+
+      if (dropdownItems.length === 0) {
+        closeDropdown();
+        return;
+      }
+
+      activeIndex = 0;
+      dropdownList.innerHTML = dropdownItems.map((item, idx) => {
+        if (item.type === "walkin") {
+          return `
+            <button type="button" class="dropdown-item ${idx === activeIndex ? "active" : ""}" data-idx="${idx}" role="option">
+              <div class="avatar" style="background:${getGradient(item.rawName)}">${escapeHtml(getInitials(item.rawName))}</div>
+              <div class="dropdown-item-info">
+                <div class="dropdown-item-name">Continue as “${escapeHtml(item.rawName)}”</div>
+                <div class="dropdown-item-sub">Not on the list? Match by 1–2 interests</div>
+              </div>
+              <span class="dropdown-badge accent">Walk-in</span>
+            </button>
+          `;
+        }
+        const p = item.person;
+        const badgeText = p.type === "interest-only" ? "Quick match" : "Top 3 ready";
+        const badgeClass = p.type === "interest-only" ? "dropdown-badge" : "dropdown-badge accent";
+        return `
+          <button type="button" class="dropdown-item ${idx === activeIndex ? "active" : ""}" data-idx="${idx}" role="option">
+            <div class="avatar" style="background:${getGradient(p.name)}">${escapeHtml(getInitials(p.name))}</div>
+            <div class="dropdown-item-info">
+              <div class="dropdown-item-name">${escapeHtml(p.name)}</div>
+              <div class="dropdown-item-sub">${escapeHtml(p.headline)}</div>
+            </div>
+            <span class="${badgeClass}">${badgeText}</span>
+          </button>
+        `;
+      }).join("");
+
+      dropdownList.classList.add("open");
+      nameInput.setAttribute("aria-expanded", "true");
+
+      dropdownList.querySelectorAll(".dropdown-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectDropdownItem(Number(btn.dataset.idx));
+        });
+      });
+    }
+
+    function selectDropdownItem(idx) {
+      const item = dropdownItems[idx];
+      if (!item) return;
+      if (item.type === "walkin") {
+        openInterestPicker({
+          viewerKey: `walkin-${normalize(item.rawName).replace(/\s+/g, "-") || "guest"}`,
+          displayName: item.rawName,
+          kicker: "Walk-In Guest • Instant Match",
+          subtitle: "Glad you made it tonight! Pick 1 or 2 topics you're focused on and we'll recommend the top 3 people in the room to meet.",
+          excludeId: null
+        });
+      } else {
+        showResearchedAttendee(item.person.id);
+      }
+    }
+
+    function closeDropdown() {
+      dropdownList.classList.remove("open");
+      nameInput.setAttribute("aria-expanded", "false");
+      activeIndex = -1;
+    }
+
+    function highlightActiveItem() {
+      const items = dropdownList.querySelectorAll(".dropdown-item");
+      items.forEach((el, idx) => {
+        el.classList.toggle("active", idx === activeIndex);
+        if (idx === activeIndex) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    nameInput.addEventListener("input", () => {
+      clearInputBtn.classList.toggle("visible", nameInput.value.length > 0);
+      renderDropdown(nameInput.value);
+    });
+
+    nameInput.addEventListener("focus", () => {
+      renderDropdown(nameInput.value);
+    });
+
+    nameInput.addEventListener("keydown", (e) => {
+      if (!dropdownList.classList.contains("open")) {
+        if (e.key === "ArrowDown") renderDropdown(nameInput.value);
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % dropdownItems.length;
+        highlightActiveItem();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + dropdownItems.length) % dropdownItems.length;
+        highlightActiveItem();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (activeIndex >= 0) selectDropdownItem(activeIndex);
+      } else if (e.key === "Escape") {
+        closeDropdown();
+      }
+    });
+
+    clearInputBtn.addEventListener("click", () => {
+      nameInput.value = "";
+      clearInputBtn.classList.remove("visible");
+      renderDropdown("");
+      nameInput.focus();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("searchWrap").contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    // Quick-try buttons & navigation
+    document.querySelectorAll("[data-quick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        showResearchedAttendee(btn.dataset.quick);
+      });
+    });
+
+    switchBtn.addEventListener("click", showLanding);
+    homeLogo.addEventListener("click", showLanding);
+    homeLogo.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showLanding();
+      }
+    });
+
+    // Room Directory Drawer
+    function renderDrawerList(filterQuery = "") {
+      const q = normalize(filterQuery);
+      const filtered = ATTENDEES.filter(p => {
+        if (!q) return true;
+        const haystack = [
+          p.name,
+          p.headline,
+          ...(p.facts || []),
+          ...(p.tags || [])
+        ].join(" ");
+        return normalize(haystack).includes(q);
+      });
+
+      drawerList.innerHTML = filtered.map(p => {
+        const badgeText = p.type === "interest-only" ? "Interest match" : "Researched";
+        return `
+          <button type="button" class="dropdown-item" data-drawer-id="${p.id}">
+            <div class="avatar" style="background:${getGradient(p.name)}">${escapeHtml(getInitials(p.name))}</div>
+            <div class="dropdown-item-info">
+              <div class="dropdown-item-name">${escapeHtml(p.name)}</div>
+              <div class="dropdown-item-sub">${escapeHtml(p.headline)}</div>
+            </div>
+            <span class="dropdown-badge ${p.type === "researched" ? "accent" : ""}">${badgeText}</span>
+          </button>
+        `;
+      }).join("");
+
+      drawerList.querySelectorAll("[data-drawer-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeDrawer();
+          showResearchedAttendee(btn.dataset.drawerId);
+        });
+      });
+    }
+
+    function openDrawer() {
+      drawerFilter.value = "";
+      renderDrawerList("");
+      roomDrawer.classList.add("open");
+      setTimeout(() => drawerFilter.focus(), 60);
+    }
+
+    function closeDrawer() {
+      roomDrawer.classList.remove("open");
+    }
+
+    roomBtn.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    roomDrawer.addEventListener("click", (e) => {
+      if (e.target === roomDrawer) closeDrawer();
+    });
+    drawerFilter.addEventListener("input", () => renderDrawerList(drawerFilter.value));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && roomDrawer.classList.contains("open")) {
+        closeDrawer();
+      }
+    });
+  </script>
+</body>
+</html>
