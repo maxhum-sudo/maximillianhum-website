@@ -275,6 +275,14 @@
       font-size: 12px;
       color: var(--ink-muted);
       text-align: center;
+      line-height: 1.5;
+    }
+
+    .privacy-note a,
+    .footer-note a {
+      color: var(--accent-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     /* Compact Self Summary */
@@ -690,7 +698,14 @@
           <button class="primary-btn" type="submit">Find my top 3</button>
         </form>
 
-        <p class="privacy-note">Your email is only used for Founder Night follow-ups.</p>
+        <p class="privacy-note">
+          By using this service, you accept our
+          <a href="/terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+          and
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>,
+          including receiving event &amp; marketing emails from Maximillian Hum.
+          <a href="/unsubscribe" target="_blank" rel="noopener noreferrer">Unsubscribe anytime</a>.
+        </p>
       </section>
     </main>
 
@@ -712,7 +727,10 @@
     <section id="resultsView" class="hidden" aria-live="polite"></section>
 
     <footer class="footer-note">
-      FOUNDER NIGHT MEET • CALGARY
+      FOUNDER NIGHT MEET • CALGARY &nbsp;·&nbsp;
+      <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> &nbsp;·&nbsp;
+      <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> &nbsp;·&nbsp;
+      <a href="/unsubscribe" target="_blank" rel="noopener noreferrer">Unsubscribe</a>
     </footer>
   </div>
 
@@ -1621,6 +1639,9 @@
         name: rawName,
         email,
         matchedId: matchedId || "walkin",
+        termsAccepted: true,
+        marketingConsent: true,
+        sourcePage: window.location.pathname || "/261208",
         timestamp: new Date().toISOString()
       };
       const list = loadJson(SUBMISSIONS_KEY, []);
